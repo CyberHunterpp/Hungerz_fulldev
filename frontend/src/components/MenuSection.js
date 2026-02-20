@@ -1,0 +1,150 @@
+import { useState } from "react";
+import { menuData } from "../data/mock";
+import { ChevronRight } from "lucide-react";
+
+const categories = Object.keys(menuData);
+
+const SizedMenuCard = ({ item, sizes }) => (
+  <div className="group bg-white rounded-xl border border-amber-100 p-5 hover:shadow-xl hover:shadow-amber-900/8 transition-all duration-500 hover:-translate-y-1 hover:border-amber-200">
+    <div className="flex items-start justify-between mb-3">
+      <div className="flex-1">
+        <div className="flex items-center gap-2 mb-1">
+          <span className="w-4 h-4 border-2 border-green-600 rounded-sm flex items-center justify-center">
+            <span className="w-1.5 h-1.5 bg-green-600 rounded-full" />
+          </span>
+          <h4 className="font-bold text-[#2D1810] text-base group-hover:text-red-700 transition-colors duration-300">
+            {item.name}
+          </h4>
+        </div>
+        <p className="text-sm text-[#8B6F5E] ml-6">{item.desc}</p>
+      </div>
+    </div>
+    <div className="flex gap-2 mt-3 ml-6">
+      {Object.entries(sizes).map(([size, price]) => (
+        <div
+          key={size}
+          className="flex-1 text-center bg-amber-50/80 rounded-lg py-2 px-2 border border-amber-100/50 group-hover:bg-amber-50 transition-colors"
+        >
+          <p className="text-[10px] text-[#8B6F5E] font-medium uppercase tracking-wider">{size}</p>
+          <p className="text-sm font-bold text-[#2D1810]">₹{price}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const ManiaMenuCard = ({ item }) => (
+  <div className="group bg-white rounded-xl border border-amber-100 p-4 hover:shadow-lg hover:shadow-amber-900/8 transition-all duration-500 hover:-translate-y-1 hover:border-amber-200 flex items-center justify-between">
+    <div className="flex items-center gap-2">
+      <span className="w-4 h-4 border-2 border-green-600 rounded-sm flex items-center justify-center">
+        <span className="w-1.5 h-1.5 bg-green-600 rounded-full" />
+      </span>
+      <h4 className="font-semibold text-[#2D1810] text-sm group-hover:text-red-700 transition-colors duration-300">
+        {item.name}
+      </h4>
+    </div>
+    <span className="font-bold text-[#2D1810] text-sm">₹{item.price}</span>
+  </div>
+);
+
+export const MenuSection = () => {
+  const [activeTab, setActiveTab] = useState(categories[0]);
+  const data = menuData[activeTab];
+
+  return (
+    <section id="menu" className="relative py-24 bg-[#FFFAF5]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-12 fade-up">
+          <span className="inline-block bg-amber-50 text-amber-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 tracking-wide border border-amber-200">
+            OUR MENU
+          </span>
+          <h2 className="font-brand text-4xl sm:text-5xl font-black text-[#2D1810] mb-4">
+            Explore Our <span className="text-red-600">Menu</span>
+          </h2>
+          <p className="text-[#6B4C3B] text-lg max-w-lg mx-auto">
+            Handcrafted with love, served with joy. Choose from our wide range.
+          </p>
+        </div>
+
+        {/* Category Tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12 fade-up">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveTab(cat)}
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
+                activeTab === cat
+                  ? "bg-[#2D1810] text-amber-100 shadow-lg shadow-amber-900/20"
+                  : "bg-white text-[#6B4C3B] border border-amber-200 hover:border-amber-400 hover:text-[#2D1810]"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Menu Items */}
+        <div className="fade-up">
+          {activeTab === "Mania Range" ? (
+            <div>
+              {/* Singles */}
+              <div className="mb-10">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-[#2D1810] flex items-center gap-2">
+                    <ChevronRight size={18} className="text-amber-500" />
+                    Singles
+                  </h3>
+                  <span className="bg-red-50 text-red-600 text-sm font-bold px-4 py-1.5 rounded-full">
+                    Combo 5 for ₹{data.comboPrices.singles}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {data.singles.map((item) => (
+                    <ManiaMenuCard key={item.name} item={item} />
+                  ))}
+                </div>
+              </div>
+              {/* Doubles */}
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-[#2D1810] flex items-center gap-2">
+                    <ChevronRight size={18} className="text-amber-500" />
+                    Doubles
+                  </h3>
+                  <span className="bg-red-50 text-red-600 text-sm font-bold px-4 py-1.5 rounded-full">
+                    Combo 8 for ₹{data.comboPrices.doubles}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {data.doubles.map((item) => (
+                    <ManiaMenuCard key={item.name} item={item} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {data.items.map((item) => (
+                  <SizedMenuCard key={item.name} item={item} sizes={data.sizes} />
+                ))}
+              </div>
+              {data.familyPizza && (
+                <div className="mt-8 bg-gradient-to-r from-[#2D1810] to-[#4A2C1A] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div>
+                    <p className="text-amber-300/70 text-sm font-medium mb-1">Family Special</p>
+                    <h4 className="text-white text-lg font-bold">{data.familyPizza.note}</h4>
+                  </div>
+                  <div className="text-3xl font-black text-amber-400">
+                    ₹{data.familyPizza.price}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
