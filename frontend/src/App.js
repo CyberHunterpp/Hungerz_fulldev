@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { OffersSection } from "./components/OffersSection";
@@ -12,7 +14,16 @@ import { WhatsAppButton } from "./components/WhatsAppButton";
 
 const LandingPage = () => {
   useEffect(() => {
-    // Intersection Observer for fade-up animations
+    // Initialize AOS
+    AOS.init({
+      duration: 700,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 60,
+      delay: 0,
+    });
+
+    // Intersection Observer for legacy fade-up
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
