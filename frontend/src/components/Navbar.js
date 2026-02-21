@@ -5,13 +5,20 @@ import { Menu, X, Phone } from "lucide-react";
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    // Trigger slide-down after mount
+    const t = setTimeout(() => setLoaded(true), 100);
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollToSection = (href) => {
@@ -25,6 +32,8 @@ export const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        loaded ? "nav-slide-down" : "opacity-0 -translate-y-full"
+      } ${
         scrolled
           ? "bg-[#1A0E08]/95 backdrop-blur-xl shadow-2xl shadow-amber-900/20 py-2"
           : "bg-transparent py-4"
@@ -45,11 +54,12 @@ export const Navbar = () => {
 
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {navLinks.map((link, i) => (
               <button
                 key={link.name}
                 onClick={() => scrollToSection(link.href)}
                 className="px-4 py-2 text-sm font-medium text-amber-100/80 hover:text-amber-300 transition-colors duration-300 relative group"
+                style={{ animationDelay: `${0.1 + i * 0.07}s` }}
               >
                 {link.name}
                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-amber-400 group-hover:w-3/4 transition-all duration-300 rounded-full" />
@@ -70,7 +80,7 @@ export const Navbar = () => {
               href="https://wa.me/919736727000?text=Hi%20I%20want%20to%20order"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-amber-500 hover:bg-amber-400 text-[#1A0E08] px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5"
+              className="cta-btn btn-glow bg-amber-500 hover:bg-amber-400 text-[#1A0E08] px-5 py-2.5 rounded-full text-sm font-bold hover:shadow-lg hover:shadow-amber-500/30"
             >
               Order Now
             </a>
@@ -93,11 +103,16 @@ export const Navbar = () => {
         }`}
       >
         <div className="bg-[#1A0E08]/98 backdrop-blur-xl border-t border-amber-900/30 px-4 py-4 space-y-1">
-          {navLinks.map((link) => (
+          {navLinks.map((link, i) => (
             <button
               key={link.name}
               onClick={() => scrollToSection(link.href)}
               className="block w-full text-left px-4 py-3 text-amber-100/80 hover:text-amber-300 hover:bg-amber-900/20 rounded-lg transition-all duration-300 font-medium"
+              style={{
+                opacity: mobileOpen ? 1 : 0,
+                transform: mobileOpen ? "translateX(0)" : "translateX(-20px)",
+                transition: `opacity 0.3s ease ${i * 0.06}s, transform 0.3s ease ${i * 0.06}s`,
+              }}
             >
               {link.name}
             </button>
