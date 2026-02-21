@@ -39,7 +39,7 @@ export const Footer = () => {
           </div>
 
           {/* Locations */}
-          <div>
+          <div data-aos="fade-up" data-aos-delay="200">
             <h3 className="text-amber-300 font-bold text-sm uppercase tracking-wider mb-4">Our Locations</h3>
             <div className="flex flex-wrap gap-2">
               {contactData.locations.map((loc) => (
