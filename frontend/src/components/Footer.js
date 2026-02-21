@@ -7,7 +7,7 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
-          <div>
+          <div data-aos="fade-up" data-aos-delay="0">
             <h2 className="font-brand text-2xl font-extrabold mb-3">
               <span className="text-amber-400">HUNGER</span>
               <span className="text-red-500">'Z</span>
