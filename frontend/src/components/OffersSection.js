@@ -25,7 +25,7 @@ export const OffersSection = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Section Header */}
-        <div className="text-center mb-16 fade-up">
+        <div className="text-center mb-16" data-aos="fade-up">
           <span className="inline-block bg-red-50 text-red-600 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 tracking-wide">
             HOT DEALS
           </span>
@@ -45,19 +45,20 @@ export const OffersSection = () => {
             return (
               <div
                 key={offer.id}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-lg shadow-amber-900/5 hover:shadow-2xl hover:shadow-amber-900/15 transition-all duration-500 hover:-translate-y-2 fade-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="group relative food-card bg-white rounded-2xl overflow-hidden shadow-lg shadow-amber-900/5"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
               >
                 {/* Image */}
                 <div className="relative h-48 overflow-hidden">
                   <img
                     src={img}
                     alt={offer.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-cover food-card-img"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2D1810]/80 to-transparent" />
                   <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full p-2.5 shadow-md">
-                    <Icon size={18} className="text-red-600" />
+                    <Icon size={18} className="text-red-600 icon-bounce" />
                   </div>
                 </div>
 
@@ -72,17 +73,21 @@ export const OffersSection = () => {
                 </div>
 
                 {/* Hover accent bar */}
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-red-500 accent-bar" />
               </div>
             );
           })}
         </div>
 
         {/* Buy 1 Get 1 Banner */}
-        <div className="mt-16 relative bg-[#2D1810] rounded-3xl overflow-hidden fade-up">
+        <div
+          className="mt-16 relative bg-[#2D1810] rounded-3xl overflow-hidden"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-500 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 orb-drift" />
+            <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-500 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 orb-drift-delay" />
           </div>
           <div className="relative flex flex-col md:flex-row items-center justify-between p-8 md:p-12 gap-8">
             <div>
@@ -100,7 +105,7 @@ export const OffersSection = () => {
               href="https://wa.me/919736727000?text=Hi%20I%20want%20to%20order%20Wednesday%20BOGO"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-shrink-0 bg-amber-500 hover:bg-amber-400 text-[#1A0E08] px-8 py-4 rounded-full font-bold text-base transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-1"
+              className="flex-shrink-0 cta-btn btn-glow bg-amber-500 hover:bg-amber-400 text-[#1A0E08] px-8 py-4 rounded-full font-bold text-base hover:shadow-lg hover:shadow-amber-500/30"
             >
               Claim Offer &rarr;
             </a>
