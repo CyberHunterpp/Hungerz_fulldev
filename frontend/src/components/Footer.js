@@ -22,7 +22,7 @@ export const Footer = () => {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div data-aos="fade-up" data-aos-delay="100">
             <h3 className="text-amber-300 font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
             <ul className="space-y-3">
               {["Home", "Menu", "Offers", "Franchise", "Contact"].map((link) => (
